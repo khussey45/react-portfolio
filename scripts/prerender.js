@@ -82,12 +82,16 @@ function buildFallbackHtml(data) {
   <header>
     <h1>${escapeHtml(data.name)}</h1>
     <p>${escapeHtml(data.title)} — ${escapeHtml(contact.location)}</p>
-    <p>${escapeHtml(data.bio)}</p>
   </header>
   <main>
     <section>
-      <h2>Current focus: ${escapeHtml(data.currentFocus.title)}</h2>
+      <h2>${escapeHtml(data.currentFocus.title)}</h2>
       <p>${escapeHtml(data.currentFocus.description)}</p>
+      <p>${data.currentFocus.tags.map(escapeHtml).join(" · ")}</p>
+    </section>
+    <section>
+      <h2>Engineering workbench</h2>
+      <ul>${data.workbench.map(image => `<li>${escapeHtml(image.caption)}</li>`).join("")}</ul>
     </section>
     <section>
       <h2>AI &amp; tools</h2>
@@ -139,7 +143,7 @@ function buildJsonLd(data) {
       "@id": `${SITE_URL}/#person`,
       name: data.name,
       jobTitle: data.title,
-      description: data.bio,
+      description: data.seoDescription,
       email: `mailto:${contact.email}`,
       url: SITE_URL,
       address: {
@@ -182,11 +186,10 @@ function buildLlmsTxt(data) {
   const lines = [
     `# ${data.name}`,
     "",
-    `> ${data.title} based in ${contact.location}. ${data.bio}`,
+    `> ${data.title} based in ${contact.location}. ${data.currentFocus.description}`,
     "",
-    "## Current focus",
-    data.currentFocus.title.replace(/\n/g, " "),
-    data.currentFocus.description,
+    "## Engineering workbench",
+    ...data.workbench.map(image => `- ${image.caption}`),
     "",
     "## AI & tools",
     data.ai.description,
@@ -238,8 +241,8 @@ function main() {
   const researchHtml = html.replace(rootTag, `<div id="root">${researchBody}</div>`)
     .replace(/<title>[^<]*<\/title>/, `<title>${escapeHtml(researchTitle)}</title>`)
     .replaceAll(`${SITE_URL}/"`, `${SITE_URL}/research"`)
-    .replaceAll('Kieren Hussey — Technology Developer', escapeHtml(researchTitle))
-    .replaceAll('Kieren Hussey — exploring robotics, AI, and software. Current work, technical toolkit, and projects.', escapeHtml(studies.description))
+    .replaceAll(escapeHtml(`${data.name} — ${data.title}`), escapeHtml(researchTitle))
+    .replaceAll(escapeHtml(data.seoDescription), escapeHtml(studies.description))
     .replace('content="profile"', 'content="website"');
   fs.mkdirSync(path.join(BUILD_DIR, 'research'), { recursive: true });
   fs.writeFileSync(path.join(BUILD_DIR, 'research', 'index.html'), researchHtml);

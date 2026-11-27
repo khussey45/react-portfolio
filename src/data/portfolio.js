@@ -1,25 +1,37 @@
 // All site content lives here. Components only render this data.
 const portfolioData = {
   name: "Kieren Hussey",
-  title: "Technology Developer",
-  bio: "Exploring the space between software, AI, and the physical world. Building things, understanding how they work, and learning along the way.",
+  title: "Software Developer · Embedded Systems & DSP",
+  seoDescription: "Kieren Hussey is a software developer focused on embedded systems and digital signal processing, exploring firmware, electronics, and audio processing through hands-on projects.",
   currentFocus: {
-    title: "A robotic arm.\nA new set of challenges.",
-    description: "My current project is a robotic arm — a place to bring software, mechanical design, and electronics together.",
-    images: [
-      {
-        src: "/robot-arm.jpg",
-        alt: "Kieren’s black 3D-printed robotic arm with blue servos and a gripper on a wooden surface",
-        caption: "Robotic arm · current build",
-      },
-      {
-        src: "/robot-arm-wiring.jpg",
-        alt: "Wiring diagram showing an Arduino Uno, breadboard, bench power supply, and five SG90 servos",
-        caption: "Robotic arm · wiring diagram",
-      },
-    ],
-    tags: ["Robotics", "CAD", "Electronics", "Programming"],
+    eyebrow: "SOFTWARE · EMBEDDED SYSTEMS · DSP",
+    title: "Software meets hardware.",
+    description: "Software developer focused on embedded systems and digital signal processing. Exploring the intersection of firmware, electronics, audio processing, and intelligent hardware through hands-on engineering projects.",
+    tags: ["C/C++", "Python", "STM32", "Embedded Systems", "DSP"],
   },
+  workbench: [
+    {
+      src: "/robot-arm.jpg",
+      alt: "Kieren’s black 3D-printed robotic arm with blue servos and a gripper on a wooden surface",
+      caption: "Robotic Arm — MK1 Prototype",
+      width: 1600,
+      height: 1173,
+    },
+    {
+      src: "/robot-arm-wiring.jpg",
+      alt: "Wiring diagram showing an Arduino Uno, breadboard, bench power supply, and five SG90 servos",
+      caption: "Robotic Arm — Wiring Diagram",
+      width: 1320,
+      height: 1017,
+    },
+    {
+      src: "/flyfall.png",
+      alt: "Fly Fall, a 2D ship-flying game running in the browser",
+      caption: "Fly Fall — C++ / WebAssembly",
+      width: 1896,
+      height: 917,
+    },
+  ],
   ai: {
     title: "Building with AI.",
     description: "An evolving focus on LLMs and the systems around them: agents, harnesses, and connections to real tools.",

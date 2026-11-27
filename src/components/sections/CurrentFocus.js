@@ -3,7 +3,7 @@ import data from '../../data/portfolio';
 export default function CurrentFocus() {
   const focus = data.currentFocus;
   const [activeIndex, setActiveIndex] = useState(0);
-  const images = focus.images;
+  const images = data.workbench;
   const activeImage = images[activeIndex];
   const changeImage = (direction) => {
     setActiveIndex(index => (index + direction + images.length) % images.length);
@@ -14,12 +14,12 @@ export default function CurrentFocus() {
       changeImage(event.key === 'ArrowLeft' ? -1 : 1);
     }
   };
-  return <section id="focus" className="focus-section">
-    <div className="intro-line"><span>{data.title}</span><span>{data.contact.location}</span></div>
+  return <section id="focus" aria-labelledby="hero-name">
     <div className="focus-grid">
       <div className="focus-copy">
-        <p className="eyebrow"><span className="status-dot" /> CURRENTLY BUILDING</p>
-        <h1><span className="hero-name">{data.name}</span><span className="hero-gradient">{focus.title}</span></h1>
+        <p className="eyebrow">{focus.eyebrow}</p>
+        <h1 id="hero-name" className="hero-name">{data.name}</h1>
+        <p className="hero-headline">{focus.title}</p>
         <p className="lede">{focus.description}</p>
         <div className="tags">{focus.tags.map(tag => <span key={tag}>{tag}</span>)}</div>
         <div className="hero-actions">
@@ -32,29 +32,27 @@ export default function CurrentFocus() {
           <a href={`mailto:${data.contact.email}`}>Email ↗</a>
         </div>
       </div>
-      {activeImage && <div className="project-gallery" role="region" aria-roledescription="carousel" aria-label="Robotic arm project images" onKeyDown={handleGalleryKeyDown}>
+      {activeImage && <div className="project-gallery" role="region" aria-roledescription="carousel" aria-labelledby="workbench-title" onKeyDown={handleGalleryKeyDown}>
+        <h2 className="workbench-title" id="workbench-title">Engineering workbench</h2>
         <figure className="focus-figure">
           <div className="image-frame" id="current-project-image">
-            <span className="image-label">ON THE WORKBENCH / {String(activeIndex + 1).padStart(2, '0')}</span>
-            <img src={activeImage.src} alt={activeImage.alt} width="1536" height="1024" />
+            <img src={activeImage.src} alt={activeImage.alt} width={activeImage.width} height={activeImage.height} decoding="async" />
           </div>
           <figcaption className="gallery-footer">
             <span className="gallery-caption" aria-live="polite" aria-atomic="true">{activeImage.caption}</span>
             {images.length > 1 && <div className="gallery-controls">
               <button type="button" aria-label="Previous project image" aria-controls="current-project-image" onClick={() => changeImage(-1)}>←</button>
-              <span className="gallery-counter" aria-live="polite" aria-atomic="true">{activeIndex + 1} / {images.length}</span>
+              <span className="gallery-counter" aria-hidden="true">{activeIndex + 1} / {images.length}</span>
               <button type="button" aria-label="Next project image" aria-controls="current-project-image" onClick={() => changeImage(1)}>→</button>
             </div>}
           </figcaption>
         </figure>
         {images.length > 1 && <div className="gallery-thumbnails" aria-label="Choose project image">
-          {images.map((image, index) => <button key={image.src} type="button" aria-label={`Show project image ${index + 1}`} aria-pressed={index === activeIndex} onClick={() => setActiveIndex(index)}>
+          {images.map((image, index) => <button key={image.caption} type="button" aria-label={`Show ${image.caption}`} aria-controls="current-project-image" aria-pressed={index === activeIndex} onClick={() => setActiveIndex(index)}>
             <img src={image.src} alt="" loading="lazy" width="120" height="80" />
-            <span>0{index + 1}</span>
           </button>)}
         </div>}
       </div>}
     </div>
-    <div className="intro-note"><span className="tiny-label">A LITTLE CONTEXT</span><p>{data.bio}</p></div>
   </section>;
 }

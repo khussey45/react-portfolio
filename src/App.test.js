@@ -4,9 +4,13 @@ import data from './data/portfolio';
 
 test('renders the new portfolio sections in order', () => {
   const { container } = render(<App />);
+  // eslint-disable-next-line testing-library/no-container, testing-library/no-node-access -- Verify the order of the main page sections.
   expect([...container.querySelectorAll('main > section')].map(section => section.id)).toEqual(['focus', 'ai', 'skills', 'experience', 'projects', 'studies', 'contact']);
-  expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('A robotic arm.');
-  expect(screen.getByText(data.currentFocus.images[0].caption)).toBeInTheDocument();
+  expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(data.name);
+  expect(screen.getByText(data.currentFocus.title)).toBeInTheDocument();
+  expect(screen.getByRole('link', { name: 'View my work' })).toHaveAttribute('href', '#projects');
+  expect(screen.getByRole('link', { name: 'Get in touch' })).toHaveAttribute('href', '#contact');
+  expect(screen.getByText(data.workbench[0].caption)).toBeInTheDocument();
 });
 
 test('preserves project websites and original images', () => {
@@ -30,7 +34,7 @@ test('mobile navigation opens and closes after following a link', () => {
 
 test('project carousel supports arrows, wrapping, and keyboard navigation', () => {
   render(<App />);
-  const slides = data.currentFocus.images;
+  const slides = data.workbench;
   const next = screen.getByRole('button', { name: 'Next project image' });
   const previous = screen.getByRole('button', { name: 'Previous project image' });
   expect(screen.getByAltText(slides[0].alt)).toHaveAttribute('src', slides[0].src);
@@ -43,7 +47,7 @@ test('project carousel supports arrows, wrapping, and keyboard navigation', () =
   expect(screen.getByText(`2 / ${slides.length}`)).toBeInTheDocument();
   fireEvent.keyDown(previous, { key: 'ArrowLeft' });
   expect(screen.getByAltText(slides[0].alt)).toBeInTheDocument();
-  const secondThumbnail = screen.getByRole('button', { name: 'Show project image 2' });
+  const secondThumbnail = screen.getByRole('button', { name: `Show ${slides[1].caption}` });
   fireEvent.click(secondThumbnail);
   expect(secondThumbnail).toHaveAttribute('aria-pressed', 'true');
   expect(screen.getByAltText(slides[1].alt)).toBeInTheDocument();
