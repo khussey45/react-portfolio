@@ -1,10 +1,11 @@
 # Kieren Hussey
 
-> Technology Developer based in Ontario, Canada. Exploring the space between software, AI, and the physical world. Building things, understanding how they work, and learning along the way.
+> Software Developer · Embedded Systems & DSP based in Ontario, Canada. Software developer focused on embedded systems and digital signal processing. Exploring the intersection of firmware, electronics, audio processing, and intelligent hardware through hands-on engineering projects.
 
-## Current focus
-A robotic arm. A new set of challenges.
-My current project is a robotic arm — a place to bring software, mechanical design, and electronics together.
+## Engineering workbench
+- Robotic Arm — MK1 Prototype
+- Robotic Arm — Wiring Diagram
+- Fly Fall — C++ / WebAssembly
 
 ## AI & tools
 An evolving focus on LLMs and the systems around them: agents, harnesses, and connections to real tools.
